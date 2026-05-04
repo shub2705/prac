@@ -1,0 +1,50 @@
+body {
+    font-family: Arial;
+    margin: 0;
+}
+
+header {
+    background: darkred;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+section {
+    padding: 20px;
+}
+
+h2 {
+    color: darkred;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid black;
+    padding: 10px;
+    text-align: center;
+}
+
+img {
+    width: 80px;
+    height: 80px;
+}
+
+/* simple responsive */
+@media (max-width: 600px) {
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
+footer {
+    background: darkred;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}

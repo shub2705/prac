@@ -1,0 +1,32 @@
+body{
+    background-color:rgb(169, 239, 239);
+    margin:0;
+}
+header{
+    background-color: rgb(49, 39, 39);
+    color:white;
+    text-align: center;
+    padding:15px;
+}
+h2,h3{
+    color:brown;
+}
+section{
+    padding:20px;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    border:1px solid black;
+    padding:5px;
+    text-align:center;
+}
+@media (max-width: 600px) {
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}

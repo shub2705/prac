@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css">
+<script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+<script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+
+<style>
+/* Background */
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background: #f5f7fa;
+}
+
+/* Page Backgrounds */
+#home { background: #f5f7fa; }
+#about { background: #eaf1f8; }
+#projects { background: #fff5eb; }
+#skills { background: #eaeff2; }
+#contact { background: #f3ebf5; }
+
+/* Header */
+.ui-header {
+    background: #1e3c72 !important;
+    color: white !important;
+    border: none !important;
+    text-shadow: none !important;
+}
+
+.ui-title {
+    font-weight: 600 !important;
+    letter-spacing: 1px;
+}
+
+/* Navbar */
+.ui-navbar ul li a {
+    font-size: 14px;
+    font-weight: 500 !important;
+    background: #f8f9fa !important;
+    color: #2c3e50 !important;
+    border: none !important;
+    transition: all 0.3s ease;
+    text-shadow: none !important;
+}
+
+.ui-navbar ul li a:hover, .ui-navbar ul li a.ui-btn-active {
+    background: #3498db !important;
+    color: white !important;
+}
+
+/* Content */
+.ui-content {
+    text-align: center;
+    padding: 20px 15px;
+    max-width: 800px;
+    margin: 0 auto;
+    overflow-x: hidden;
+}
+
+/* Profile Image */
+.profile {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+    border: 4px solid white;
+}
+
+h3 {
+    color: #2c3e50;
+    font-weight: 700;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+p {
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Card style */
+.card {
+    background: white;
+    padding: 20px;
+    margin: 15px auto;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.05);
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+/* Simplify typography */
+h3, h4 {
+    color: #2c3e50;
+    margin: 10px 0;
+}
+
+/* Collapsible title */
+.ui-collapsible-heading-toggle {
+    font-weight: 600 !important;
+    color: #2c3e50 !important;
+    background: #f8f9fa !important;
+    border: 1px solid #eee !important;
+    border-radius: 8px !important;
+    text-shadow: none !important;
+}
+
+.ui-collapsible-content {
+    border-radius: 0 0 8px 8px !important;
+    background: #fff !important;
+    border: 1px solid #eee !important;
+    border-top: none !important;
+}
+
+/* List styling */
+.ui-listview {
+    border-radius: 8px !important;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    text-align: left;
+}
+
+.ui-listview li {
+    font-weight: 500;
+    border-color: #eee !important;
+}
+
+.ui-listview li.ui-li-static {
+    background: white !important;
+    color: #2c3e50 !important;
+    text-shadow: none !important;
+    padding: 15px 20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- HOME -->
+<div data-role="page" id="home">
+<div data-role="header">
+<h1>Portfolio</h1>
+
+<div data-role="navbar">
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</div>
+
+</div>
+
+<div class="ui-content" style="text-align: center;">
+<img src="images/profile.jpg" class="profile" alt="Profile Image">
+<h3>Shubham Rade</h3>
+<p style="font-weight: 500; color: #1e3c72;">Full Stack Developer</p>
+<div class="card" style="text-align: center;">
+    <h4>Welcome to my digital space!</h4>
+    <p>I build clean, responsive, and robust web applications. Explore my projects, skills, and background below.</p>
+    <a href="#projects" class="ui-btn ui-corner-all ui-btn-b" style="background: #1e3c72; color: white; border-radius: 8px;">View My Work</a>
+</div>
+</div>
+</div>
+
+<!-- ABOUT -->
+<div data-role="page" id="about">
+<div data-role="header">
+<h1>About</h1>
+
+<div data-role="navbar">
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</div>
+
+</div>
+
+<div class="ui-content">
+<div class="card">
+<h3>Who I Am</h3>
+<p>I am a highly motivated developer passionate about modern web development, creating scalable applications, and solving complex problems with efficient code.</p>
+</div>
+<div class="card">
+<h3>Education</h3>
+<p><strong>Bachelor of Engineering in IT</strong><br>Currently pursuing my degree with a focus on software engineering and web technologies.</p>
+</div>
+<div class="card">
+<h3>Interests</h3>
+<p>Outside of coding, I enjoy exploring new tech stacks, UI/UX design, and contributing to open-source projects.</p>
+</div>
+</div>
+</div>
+
+<!-- PROJECTS -->
+<div data-role="page" id="projects">
+<div data-role="header">
+<h1>Projects</h1>
+
+<div data-role="navbar">
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</div>
+
+</div>
+
+<div class="ui-content">
+
+<div class="card">
+<div data-role="collapsible" data-collapsed="false">
+<h3>🌿 Herbiverse</h3>
+<p><strong>Description:</strong> A comprehensive plant catalog that features immersive 3D models and an interactive user interface built with web technologies.</p>
+<p><strong>Tech Stack:</strong> HTML, CSS, JavaScript, Three.js</p>
+</div>
+</div>
+
+<div class="card">
+<div data-role="collapsible">
+<h3>💳 Subscription Platform</h3>
+<p><strong>Description:</strong> A robust backend system designed for managing user subscriptions, allowing seamless CRUD operations and data management.</p>
+<p><strong>Tech Stack:</strong> Java, SQL, JDBC</p>
+</div>
+</div>
+
+<div class="card">
+<div data-role="collapsible">
+<h3>🛒 E-Commerce Dashboard</h3>
+<p><strong>Description:</strong> An admin dashboard for tracking sales, managing products, and viewing user statistics with dynamic charting.</p>
+<p><strong>Tech Stack:</strong> React, Node.js, Express, MongoDB</p>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- SKILLS -->
+<div data-role="page" id="skills">
+<div data-role="header">
+<h1>Skills</h1>
+
+<div data-role="navbar">
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</div>
+
+</div>
+
+<div class="ui-content">
+<div class="card">
+<h3>Frontend Development</h3>
+<ul data-role="listview">
+<li>HTML5 & CSS3</li>
+<li>JavaScript (ES6+)</li>
+<li>React.js</li>
+<li>jQuery Mobile</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Backend & Databases</h3>
+<ul data-role="listview">
+<li>Java</li>
+<li>Node.js & Express</li>
+<li>SQL (MySQL/PostgreSQL)</li>
+<li>MongoDB</li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- CONTACT -->
+<div data-role="page" id="contact">
+<div data-role="header">
+<h1>Contact</h1>
+
+<div data-role="navbar">
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</div>
+
+</div>
+
+<div class="ui-content">
+<div class="card">
+<h3>Get In Touch</h3>
+<p>I am always open to discussing new projects, creative ideas, or opportunities to be part of your visions.</p>
+<p><strong>Email:</strong> <a href="mailto:shubham@gmail.com">shubham@gmail.com</a></p>
+<p><strong>Phone:</strong> <a href="tel:8149502705">+91 81495 02705</a></p>
+<div style="margin-top: 15px;">
+    <a href="#" class="ui-btn ui-corner-all ui-icon-mail ui-btn-icon-left ui-btn-inline" style="background: #1e3c72; color: white;">Email Me</a>
+</div>
+</div>
+</div>
+</div>
+
+</body>
+</html>

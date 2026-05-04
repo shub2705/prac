@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium mugs</title>
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"> -->
+    <link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+    <header class="bg-info p-3 mb-4">
+        <h2 class="m-0">Premium Mugs</h2>
+    </header>
+    <div class="container-fluid px-4 d-flex gap-4">
+
+        <div class="min-vw-25">
+            <h5>Filters</h5>
+            <select id="cat" class="form-select" onchange="filterProducts()">
+                <option value="all">All Mugs</option>
+                <option value="ceramic">Ceramic</option>
+                <option value="glass">Glass</option>
+            </select>
+        </div>
+
+        <div class="row w-100 g-3" id="productGrid">
+
+                <div class="col-md-3 item" data-c="ceramic" data-price="5">
+                    <div class="card text-center p-3 h-100">
+                        <img src="mug.jpeg" class="mb-2" alt="Mug">
+                        <h6 class="fw-bold">Classic Ceramic</h6>
+                        <p> Our bestselling daily driver, perfect for morning coffee or evening tea.</p>
+                        <p class="text-success">$5.00</p>
+                        <button class="btn btn-primary btn-sm">Add to Cart</button>
+                    </div>
+                </div>
+
+            <div class="col-md-3 item" data-c="ceramic" data-price="6">
+                <div class="card text-center h-100 p-3">
+                    <img src="mug.jpeg" class="mb-2" alt="Mug">
+                    <h6 class="fw-bold">Clear Glass Mug</h6>
+                    <p>Elegant high-quality glass for aesthetic and beautiful brews.</p>
+                    <p class="text-success">$5.00</p>
+                    <button class="btn btn-primary btn-sm">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="col-md-3 item" data-c="ceramic" data-price="6.5">
+                <div class="card text-center p-3 h-100">
+                    <img src="mug.jpeg" class="mb-2" alt="Mug">
+                    <h6 class="fw-bold">Black Matte Mug</h6>
+                    <p>Sleek, modern matte finish that stands out on any work desk.</p>
+                    <p class="text-success">$6.50</p>
+                    <button class="btn btn-primary btn-sm">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="col-md-3 item" data-c="glass" data-price="4">
+                <div class="card text-center p-3 h-100">
+                    <img src="mug.jpeg" class="mb-2" alt="Mug">
+                    <h6 class="fw-bold">White Custom Mug</h6>
+                    <p>A blank canvas perfect for your own custom DIY designs.</p>
+                    <p class="text-success">$4.00</p>
+                    <button class="btn btn-primary btn-sm">Add to Cart</button>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function filterProducts() {
+            let cat = document.getElementById("cat").value;
+
+            document.querySelectorAll(".item").forEach(i => {
+                i.style.display = (cat === "all" || i.dataset.c === cat) ? "" : "none";
+            });
+        }
+    </script>
+</body>
+
+</html>

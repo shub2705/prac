@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Laptop",
+    "price": "50000",
+    "image": "/images/laptop.jpeg"
+  },
+  {
+    "name": "Phone",
+    "price": "20000",
+    "image": "/images/phone.jpeg"
+  },
+  {
+    "name": "Headphones",
+    "price": "3000",
+    "image": "/images/headphone.jpeg"
+  }
+]

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Premium Mugs</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<header class="bg-info p-3 mb-4">
+  <h2>Premium Mugs</h2>
+</header>
+
+<!-- Sort Section -->
+<div class="container-fluid px-4 mb-3 d-flex justify-content-end">
+  <div class="d-flex align-items-center gap-2">
+    <label for="sort" class="fw-bold mb-0">Sort by:</label>
+    <select id="sort" class="form-select w-auto" onchange="sortProducts()">
+      <option value="default">Default</option>
+      <option value="low-high">Price: Low to High</option>
+      <option value="high-low">Price: High to Low</option>
+    </select>
+  </div>
+</div>
+
+<div class="container-fluid px-4 d-flex gap-4">
+  <!-- Filters -->
+  <div style="min-width: 200px;">
+    <h5>Filters</h5>
+    <select id="cat" class="form-select" onchange="filterProducts()">
+      <option value="all">All Mugs</option>
+      <option value="ceramic">Ceramic</option>
+      <option value="glass">Glass</option>
+    </select>
+  </div>
+
+  <!-- Cards -->
+  <div class="row w-100 g-3" id="productGrid">
+    <div class="col-md-3 item" data-c="ceramic" data-price="5">
+      <div class="card text-center p-3 h-100">
+        <img src="mug.jpeg" class="card-img-top mb-3" alt="Mug">
+        <h5>Classic Ceramic</h5>
+        <p class="text-muted small mb-2">Our bestselling daily driver, perfect for morning coffee or evening tea.</p>
+        <div class="mt-auto">
+          <span class="text-success fw-bold d-block mb-2">$5.00</span>
+          <button class="btn btn-primary btn-sm w-100">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 item" data-c="glass" data-price="8">
+      <div class="card text-center p-3 h-100">
+        <img src="mug.jpeg" class="card-img-top mb-3" alt="Mug">
+        <h5>Clear Glass Mug</h5>
+        <p class="text-muted small mb-2">Elegant high-quality glass for aesthetic and beautiful brews.</p>
+        <div class="mt-auto">
+          <span class="text-success fw-bold d-block mb-2">$8.00</span>
+          <button class="btn btn-primary btn-sm w-100">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 item" data-c="ceramic" data-price="6.5">
+      <div class="card text-center p-3 h-100">
+        <img src="mug.jpeg" class="card-img-top mb-3" alt="Mug">
+        <h5>Black Matte Mug</h5>
+        <p class="text-muted small mb-2">Sleek, modern matte finish that stands out on any work desk.</p>
+        <div class="mt-auto">
+          <span class="text-success fw-bold d-block mb-2">$6.50</span>
+          <button class="btn btn-primary btn-sm w-100">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 item" data-c="ceramic" data-price="4">
+      <div class="card text-center p-3 h-100">
+        <img src="mug.jpeg" class="card-img-top mb-3" alt="Mug">
+        <h5>White Custom Mug</h5>
+        <p class="text-muted small mb-2">A blank canvas perfect for your own custom DIY designs.</p>
+        <div class="mt-auto">
+          <span class="text-success fw-bold d-block mb-2">$4.00</span>
+          <button class="btn btn-primary btn-sm w-100">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function filterProducts() {
+  const cat = document.getElementById("cat").value;
+  document.querySelectorAll(".item").forEach(card => {
+    card.style.display = (cat === "all" || card.dataset.c === cat) ? "block" : "none";
+  });
+}
+
+function sortProducts() {
+  const sort = document.getElementById("sort").value;
+  const grid = document.getElementById("productGrid");
+  const items = Array.from(grid.querySelectorAll(".item"));
+
+  items.sort((a, b) => {
+    const pA = parseFloat(a.dataset.price);
+    const pB = parseFloat(b.dataset.price);
+    if (sort === "low-high") return pA - pB;
+    if (sort === "high-low") return pB - pA;
+    return 0;
+  });
+
+  items.forEach(item => grid.appendChild(item));
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,24 @@
+[
+    {
+        "name":"Shubham",
+        "designation":"Developer",
+        "department":"IT",
+        "salary":"50000",
+        "image":"images/emp1.jpeg"
+    },
+    {
+        "name":"Manas",
+        "designation":"Tester",
+        "department":"CS",
+        "salary":"60000",
+        "image":"images/emp2.jpeg"
+    },
+    {
+        "name":"Rahul",
+        "designation":"Manager",
+        "department":"ENTC",
+        "salary":"70000",
+        "image":"images/emp3.jpeg"
+    }
+
+]

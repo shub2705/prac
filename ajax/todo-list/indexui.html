@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+    body { 
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+        background-color: #d9dc9d; 
+        display: flex; 
+        justify-content: center; 
+        padding: 50px; 
+    }
+    
+    .card { 
+        background-color: #beeaed; 
+        padding: 25px; 
+        border-radius: 12px; 
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
+        width: 380px; 
+        text-align: center; 
+    }
+
+    h3 { 
+        color: #333333; 
+        margin-top: 0; 
+        font-size: 1.5rem;
+    }
+
+    input { 
+        background-color: #f0f0f0;
+        padding: 10px; 
+        width: 60%; 
+        border: 1px solid #cccccc; 
+        border-radius: 6px; 
+        outline: none; 
+        color: #63b766;
+    }
+
+    input:focus {
+        border-color: #007bff;
+        background-color: #ffffff;
+    }
+
+    button { 
+        padding: 10px 15px; 
+        border: none; 
+        border-radius: 6px; 
+        cursor: pointer; 
+        color: white; 
+        font-weight: bold; 
+        transition: 0.2s; 
+    }
+
+    button:hover { 
+        opacity: 0.8; 
+    }
+
+    .add-btn { 
+        background-color: #007bff; 
+        width: 25%; 
+        margin-left: 2%; 
+    }
+
+    .edit-btn { 
+        background-color: #ffca28; 
+        color: #333333; 
+        padding: 6px 10px; 
+        margin-right: 5px; 
+    }
+
+    .del-btn { 
+        background-color: #e53935; 
+        padding: 6px 10px; 
+    }
+
+    ul { 
+        list-style: none; 
+        padding: 0; 
+        margin-top: 20px; 
+        text-align: left; 
+    }
+
+    li { 
+        background-color: #f8f9fa; 
+        margin-bottom: 10px; 
+        padding: 12px; 
+        border-radius: 8px; 
+        display: flex; 
+        justify-content: space-between; 
+        align-items: center; 
+        border: 1px solid #e0e0e0; 
+    }
+
+    .task-text { 
+        flex: 1; 
+        word-break: break-all; 
+        margin-right: 10px; 
+        color: #444444; 
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h3>To-Do List</h3>
+
+    <div>
+        <input id="t" placeholder="Add a new task...">
+        <button class="add-btn" onclick="add()">Add</button>
+    </div>
+
+    <ul id="l"></ul>
+</div>
+
+<script>
+
+let a = JSON.parse(localStorage.getItem("tasks")) || [];
+
+// show tasks
+function show(){
+    l.innerHTML = "";
+    a.forEach((x,i)=>{
+        l.innerHTML += `
+        <li>
+            <span class="task-text">${x}</span>
+            <div>
+                <button class="edit-btn" onclick="edit(${i})">Edit</button>
+                <button class="del-btn" onclick="del(${i})">Delete</button>
+            </div>
+        </li>`;
+    });
+}
+
+// save (AJAX simulation)
+function save(){
+    let x = new XMLHttpRequest();
+    x.open("POST","save");
+    x.onload = () => localStorage.setItem("tasks", JSON.stringify(a));
+    x.send();
+}
+
+// add
+function add(){
+    a.push(t.value);
+    t.value="";
+    save();
+    show();
+}
+
+// delete
+function del(i){
+    a.splice(i,1);
+    save();
+    show();
+}
+
+// update
+function edit(i){
+    let n = prompt("Edit:", a[i]);
+    if(n) a[i]=n;
+    save();
+    show();
+}
+
+show();
+
+</script>
+
+</body>
+</html>

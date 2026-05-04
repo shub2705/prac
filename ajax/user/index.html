@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+    <style>
+        input{
+            margin-bottom: 5px;;
+        }
+    </style>
+    <body>
+        <h2>REGISTRATION</h2>
+    Name: <input id = "name" placeholder = "name"><br>
+    Email: <input id = "email" placeholder = "email"><br>
+    Mobile: <input id = "mobile" placeholder = "mobile"><br>
+    DOB: <input id = "dob" type = "date" placeholder = "dob"><br>
+    City: <input id = "city" placeholder = "city"><br>
+    Address: <input id = "address" placeholder = "address"><br>
+    Username: <input id = "username" placeholder = "username"><br>
+    Password: <input id = "password" type = "password" placeholder = "password"><br>
+
+    <button onclick = "register()">Register</button>
+    <br>
+    <h2>LOGIN</h2>
+    Username: <input id = "luser"><br>
+    Password: <input id = "lpass" type = "password"><br>
+
+    <button onclick = "login()">Login</button>
+
+    <script>
+    function getUsers(){
+        return JSON.parse(localStorage.getItem("users")) || [];
+    }
+
+    function validate(u){
+        if(u.name == "") return "Name required";
+        if(!u.email.includes("@")) return "Invalid email";
+        if(u.mobile.length != 10) return "Mobile must be 10 digits";
+        if(u.username == "") return "Username required";
+        if(u.password.length < 4) return "Passward min 4 charachters";
+    }
+
+    function register(){
+        let users = getUsers();
+
+        let u = {
+         name: document.getElementById("name").value.trim(),
+         email: document.getElementById("email").value.trim(),
+         mobile: document.getElementById("mobile").value.trim(),
+         dob: document.getElementById("dob").value,
+         city: document.getElementById("city").value.trim(),
+         address: document.getElementById("address").value.trim(),
+         username: document.getElementById("username").value.trim(),
+         password: document.getElementById("password").value.trim()
+
+        };
+
+        let err = validate(u);
+        if(err){
+            alert(err);
+            return;
+        }
+        let x = new XMLHttpRequest()
+        x.open("POST","save");
+        users.push(u);
+
+        localStorage.setItem("users",JSON.stringify(users));
+        x.send(JSON.stringify(u));
+        alert("Registration Successful");
+
+
+    }
+    function login(){
+        let users = getUsers();
+        let u = document.getElementById("luser").value.trim();
+        let p = document.getElementById("lpass").value.trim();
+
+        let found = users.find(x => x.username === u && x.password === p);
+
+        if(found){
+            let w = window.open();
+            w.document.write("<h2>User Data<h2>");
+            users.forEach(x => {
+                w.document.write(
+                    "Name: " + x.name + "<br>" +
+                    "Email: " + x.email + "<br>" + 
+                    "Mobile: " + x.mobile + "<br>"+
+                    "City: " + x.city + "<br>"
+                );
+            });
+        }else{
+            alert("Invalid login");
+        }
+    }
+    
+
+
+
+    </script>
+
+
+    </body>
+</html>

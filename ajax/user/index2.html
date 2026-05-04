@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Portal</title>
+    <style>
+       
+
+        body {
+            background-color: #f3f4f6;
+            color: #374151;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            margin: 0;
+            padding: 40px 20px;
+            box-sizing: border-box;
+        }
+
+        .container {
+            display: flex;
+            gap: 40px;
+            max-width: 900px;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 30px;
+            flex: 1;
+            min-width: 300px;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #111827;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #4b5563;
+            margin-bottom: 5px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px 12px;
+            font-size: 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            box-sizing: border-box;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        button {
+            width: 100%;
+            background-color: #3b82f6;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #2563eb;
+        }
+
+        button:active {
+            background-color: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Registration Form -->
+        <div class="card">
+            <h2>Registration</h2>
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input id="name" placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input id="email" type="email" placeholder="Enter your email">
+            </div>
+            <div class="form-group">
+                <label for="mobile">Mobile</label>
+                <input id="mobile" type="tel" placeholder="10-digit mobile number">
+            </div>
+            <div class="form-group">
+                <label for="dob">Date of Birth</label>
+                <input id="dob" type="date">
+            </div>
+            <div class="form-group">
+                <label for="city">City</label>
+                <input id="city" placeholder="Your city">
+            </div>
+            <div class="form-group">
+                <label for="address">Address</label>
+                <input id="address" placeholder="Your full address">
+            </div>
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input id="username" placeholder="Choose a username">
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input id="password" type="password" placeholder="Create a password">
+            </div>
+            <button onclick="register()">Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <div class="card" style="align-self: flex-start;">
+            <h2>Login</h2>
+            <div class="form-group">
+                <label for="luser">Username</label>
+                <input id="luser" placeholder="Enter your username">
+            </div>
+            <div class="form-group">
+                <label for="lpass">Password</label>
+                <input id="lpass" type="password" placeholder="Enter your password">
+            </div>
+            <button onclick="login()">Login</button>
+        </div>
+    </div>
+
+    <script>
+    function getUsers(){
+        return JSON.parse(localStorage.getItem("users")) || [];
+    }
+
+    function validate(u){
+        if(u.name == "") return "Name required";
+        if(!u.email.includes("@")) return "Invalid email";
+        if(u.mobile.length != 10) return "Mobile must be 10 digits";
+        if(u.username == "") return "Username required";
+        if(u.password.length < 4) return "Passward min 4 charachters";
+    }
+
+    function register(){
+        let users = getUsers();
+
+        let u = {
+         name: document.getElementById("name").value.trim(),
+         email: document.getElementById("email").value.trim(),
+         mobile: document.getElementById("mobile").value.trim(),
+         dob: document.getElementById("dob").value,
+         city: document.getElementById("city").value.trim(),
+         address: document.getElementById("address").value.trim(),
+         username: document.getElementById("username").value.trim(),
+         password: document.getElementById("password").value.trim()
+        };
+
+        let err = validate(u);
+        if(err){
+            alert(err);
+            return;
+        }
+        let x = new XMLHttpRequest()
+        x.open("POST","save");
+        users.push(u);
+
+        localStorage.setItem("users",JSON.stringify(users));
+        x.send(JSON.stringify(u));
+        alert("Registration Successful");
+    }
+    
+    function login(){
+        let users = getUsers();
+        let u = document.getElementById("luser").value.trim();
+        let p = document.getElementById("lpass").value.trim();
+
+        let found = users.find(x => x.username === u && x.password === p);
+
+        if(found){
+            let w = window.open();
+            w.document.write(`
+                <style>
+                    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f3f4f6; color: #374151; padding: 40px; }
+                    .data-card { background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); margin-bottom: 15px; }
+                    h2 { margin-top:0; color: #111827; border-bottom: 2px solid #e5e7eb; padding-bottom: 10px; }
+                </style>
+                <h2>User Data</h2>
+            `);
+            users.forEach(x => {
+                w.document.write(`
+                    <div class="data-card">
+                        <strong>Name:</strong> ${x.name} <br>
+                        <strong>Email:</strong> ${x.email} <br>
+                        <strong>Mobile:</strong> ${x.mobile} <br>
+                        <strong>City:</strong> ${x.city} <br>
+                    </div>
+                `);
+            });
+        }else{
+            alert("Invalid login");
+        }
+    }
+    </script>
+</body>
+</html>

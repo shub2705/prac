@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global Tech Summit 2026</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="min-vh-100 d-flex align-items-center bg-primary">
+
+  <div class="container py-4">
+    <div class="row g-5 align-items-center justify-content-center">
+
+      <!-- Event Info -->
+      <div class="col-lg-6 text-white">
+        <span class="badge bg-info text-dark rounded-pill px-3 py-2 mb-3">OCTOBER 15–17, 2026</span>
+        <h1 class="display-4 fw-bold mb-3">Global Tech Summit</h1>
+        <p class="lead mb-4 opacity-75">Join thousands of tech leaders for 3 days of deep dives into AI, Web3, and cloud infrastructure.</p>
+
+        <div class="d-flex align-items-center mb-3">
+          <div>
+            <h6 class="mb-0 fw-bold">Moscone Center</h6>
+            <small class="opacity-75">San Francisco, CA</small>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center">
+          <div>
+            <h6 class="mb-0 fw-bold">Starts at 9:00 AM PST</h6>
+            <small class="opacity-75">Doors open at 8:00 AM for VIPs</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Registration Form -->
+      <div class="col-md-8 col-lg-6">
+        <div class="card border-0 rounded-4 shadow-lg p-4 p-sm-5">
+          <h3 class="fw-bold text-center mb-4">Secure Your Pass</h3>
+          <form class="needs-validation" novalidate>
+
+            <div class="form-floating mb-3">
+              <input type="text" class="form-control" id="name" placeholder="Name" required
+                data-bs-toggle="tooltip" title="Your name for the event badge">
+              <label for="name">Full Name</label>
+              <div class="invalid-feedback">Name is required.</div>
+            </div>
+
+            <div class="form-floating mb-3">
+              <input type="email" class="form-control" id="email" placeholder="Email" required
+                data-bs-toggle="tooltip" title="We'll send your e-tickets here">
+              <label for="email">Email Address</label>
+              <div class="invalid-feedback">Valid email required.</div>
+            </div>
+
+            <div class="form-floating mb-3">
+              <input type="tel" class="form-control" id="phone" placeholder="Phone" required pattern="[0-9]{10}"
+                data-bs-toggle="tooltip" title="10-digit contact number">
+              <label for="phone">Phone Number</label>
+              <div class="invalid-feedback">10-digit phone required.</div>
+            </div>
+
+            <div class="form-floating mb-3">
+              <input type="text" class="form-control" id="org" placeholder="Company" required
+                data-bs-toggle="tooltip" title="Your employer or university">
+              <label for="org">Company / Organization</label>
+              <div class="invalid-feedback">Organization is required.</div>
+            </div>
+
+            <div class="form-floating mb-4">
+              <select class="form-select" id="pass" required
+                data-bs-toggle="tooltip" title="Choose your ticket tier">
+                <option value="" disabled selected></option>
+                <option value="gen">General Admission ($299)</option>
+                <option value="vip">VIP All-Access ($899)</option>
+              </select>
+              <label for="pass">Pass Type</label>
+              <div class="invalid-feedback">Please select a pass.</div>
+            </div>
+
+        
+
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Enable tooltips
+    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el));
+
+    // Bootstrap form validation
+    const form = document.querySelector('.needs-validation');
+    form.addEventListener('submit', function (e) {
+      if (!form.checkValidity()) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      form.classList.add('was-validated');
+    });
+  </script>
+</body>
+</html>

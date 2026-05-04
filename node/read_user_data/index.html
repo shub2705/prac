@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <h2>User List</h2>
+        <ul id = "list"></ul>
+
+        <script>
+
+            let xhr = new XMLHttpRequest();
+            xhr.open("GET" , "/users" , true);
+
+            xhr.onload= function(){
+                let users = JSON.parse(xhr.responseText);
+                let list = document.getElementById("list")
+
+                users.forEach(x => {
+                    list.innerHTML += 
+                    `
+                    <li>${x.name} - ${x.email}</li>
+                    `
+                })
+            };
+
+            xhr.send();
+
+        </script>
+    </body>
+</html>

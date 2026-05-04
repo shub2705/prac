@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <label>Name:</label>
+        <input id = "name"><br><br>
+        <label>Email:</label>
+        <input id = "email"><br><br>
+        <label>Username:</label>
+        <input id = "username"><br><br>
+    </body>
+    <button onclick = "addUser()">Add</button>
+
+    <ul id = "list"></ul>
+
+    <script>
+
+        let users = []
+        let x = new XMLHttpRequest();
+        x.open("GET" , "https://jsonplaceholder.typicode.com/users")
+        x.onload = () => {
+            users = JSON.parse(x.responseText);
+            show();
+        }
+        x.send();
+
+        function addUser(){
+            let x = new XMLHttpRequest();
+            x.open("POST" , "https://jsonplaceholder.typicode.com/users")
+            x.setRequestHeader("Content-Type","application/json")
+
+            let u = {
+                name:document.getElementById("name").value,
+                email:document.getElementById("email").value,
+                username:document.getElementById("username").value
+            };
+
+            x.onload = () =>{
+                users.push(JSON.parse(x.responseText));
+                show();
+            };
+            x.send(JSON.stringify(u));
+        }
+
+        function show(){
+            list.innerHTML = "",
+            users.forEach(u => {
+                list.innerHTML += `<li>${u.name} | ${u.email}</li>`
+            })
+        }
+            
+        
+</script>
+</body>
+</html>

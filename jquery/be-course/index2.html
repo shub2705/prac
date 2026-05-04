@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>PICT Course Structure</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css">
+<script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+<script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+
+<style>
+
+/* Background */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #e3f2fd, #fce4ec);
+}
+
+/* Header */
+.ui-header {
+    background: linear-gradient(45deg, #2c3e50, #3498db) !important;
+    color: white !important;
+    border: none !important;
+}
+
+/* Title */
+.ui-header h1 {
+    font-size: 20px;
+    letter-spacing: 1px;
+}
+
+/* Content spacing */
+.ui-content {
+    padding: 15px;
+}
+
+/* Card style */
+.card {
+    background: rgba(255,255,255,0.9);
+    border-radius: 15px;
+    padding: 8px;
+    margin-bottom: 15px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.15);
+    backdrop-filter: blur(5px);
+}
+
+/* Collapsible heading */
+.ui-collapsible-heading-toggle {
+    font-weight: bold;
+    color: #2c3e50 !important;
+    font-size: 16px;
+}
+
+/* Text styling */
+p {
+    margin: 6px 0;
+    color: #444;
+    font-size: 14px;
+}
+
+/* Add hover effect */
+.card:hover {
+    transform: scale(1.02);
+    transition: 0.3s;
+}
+
+/* Section colors */
+.fe { border-left: 5px solid #3498db; }
+.se { border-left: 5px solid #9b59b6; }
+.te { border-left: 5px solid #e67e22; }
+.be { border-left: 5px solid #2ecc71; }
+
+</style>
+
+</head>
+
+<body>
+
+<div data-role="page">
+
+<div data-role="header">
+<h1>✨ PICT B.E. Courses</h1>
+</div>
+
+<div class="ui-content">
+
+<!-- FE -->
+<div class="card fe">
+<div data-role="collapsible">
+<h3>First Year (FE)</h3>
+<p><b>Mathematics:</b> Basic engineering math</p>
+<p><b>Physics:</b> Fundamental concepts</p>
+<p><b>Programming:</b> Introduction to coding</p>
+</div>
+</div>
+
+<!-- SE -->
+<div class="card se">
+<div data-role="collapsible">
+<h3>Second Year (SE)</h3>
+<p><b>Data Structures:</b> Algorithms & data handling</p>
+<p><b>OOP:</b> Object-oriented programming</p>
+<p><b>DBMS:</b> Database management</p>
+</div>
+</div>
+
+<!-- TE -->
+<div class="card te">
+<div data-role="collapsible">
+<h3>Third Year (TE)</h3>
+<p><b>Operating Systems:</b> Process & memory</p>
+<p><b>Computer Networks:</b> Networking basics</p>
+<p><b>Software Engineering:</b> Development process</p>
+</div>
+</div>
+
+<!-- BE -->
+<div class="card be">
+<div data-role="collapsible">
+<h3>Final Year (BE)</h3>
+<p><b>Machine Learning:</b> AI concepts</p>
+<p><b>Cloud Computing:</b> Cloud platforms</p>
+<p><b>Project:</b> Final year project</p>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

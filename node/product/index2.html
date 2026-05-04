@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #eef2f5; /* Soft modern blue-gray */
+            text-align: center;
+            padding: 30px;
+            margin: 0;
+        }
+
+        h2 {
+            color: #4a90e2; /* Nice cheerful blue */
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        #product {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); /* Soft shadow */
+            padding: 20px;
+            width: 220px;
+            transition: 0.3s; /* Smooth hover effect */
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .card img {
+            width: 100%;
+            height: 160px;
+            object-fit: contain;
+        }
+
+        .title {
+            color: #333;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 15px 0 5px;
+        }
+
+        .price {
+            color: #e74c3c; /* Striking coral/red for price */
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h2>Our Products</h2>
+    <div id="product"></div>
+
+    <script>
+        let xhr = new XMLHttpRequest();
+        xhr.open("GET", "/products" , true);
+        xhr.onload = function(){
+            if (xhr.status === 200) {
+                let data = JSON.parse(xhr.responseText);
+                let div = document.getElementById("product");
+                
+                data.forEach(p => {
+                    div.innerHTML += `
+                        <div class="card">
+                            <img src="${p.image}" alt="${p.name}">
+                            <div class="title">${p.name}</div>
+                            <div class="price">₹${p.price}</div>
+                        </div>
+                    `;
+                });
+            }
+        }
+        xhr.send();
+    </script>
+</body>
+</html>

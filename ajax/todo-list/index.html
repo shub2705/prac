@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h3>To-Do List</h3>
+
+<input id="t">
+<button onclick="add()">Add</button>
+
+<ul id="l"></ul>
+
+<script>
+
+let t = document.getElementById("t");
+let l = document.getElementById("l");
+
+let a = JSON.parse(localStorage.getItem("tasks")) || [];
+
+// show tasks
+function show(){
+    l.innerHTML = "";
+    a.forEach((x,i)=>{
+        l.innerHTML += `
+        <li>
+            ${x}
+            <button onclick="edit(${i})">Edit</button>
+            <button onclick="del(${i})">Delete</button>
+        </li>`;
+    });
+}
+
+// save (AJAX simulation)
+function save(){
+    let x = new XMLHttpRequest();
+    x.open("POST","/save"); // dummy request
+    x.onload = function(){
+        localStorage.setItem("tasks", JSON.stringify(a));
+    };
+    x.send();
+}
+
+// add task
+function add(){
+    if(t.value == "") return;   // prevent empty
+    a.push(t.value);
+    t.value = "";
+    save();
+    show();
+}
+
+// delete task
+function del(i){
+    a.splice(i,1);
+    save();
+    show();
+}
+
+// edit task
+function edit(i){
+    let n = prompt("Edit:", a[i]);
+    if(n) a[i] = n;
+    save();
+    show();
+}
+
+show();
+
+</script>
+
+</body>
+</html>

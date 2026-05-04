@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h2>Weather App</h2>
+<input id = "city" placeholder = "Enter City">
+<button onclick = "getWeather()">Check</button>
+
+<h3 id = "result"></h3>
+<script>
+
+    let weatherData = 
+    {
+        "pune" : {
+            temp: "30C",
+            humidity: "60%",
+            condition: "Sunny"
+        },
+        "mumbai":{
+            temp: "31C",
+            humidity:"70%",
+            condition:"Humid"
+        },
+        "delhi":{
+            temp:"35",
+            humidity:"80%",
+            condition:"Hot"
+        }
+    };
+
+    function getWeather(){
+        let city = document.getElementById("city").value.toLowerCase();
+        setTimeout(function(){
+            let data = weatherData[city];
+
+            if(data){
+                document.getElementById("result").innerHTML = 
+                "Temperature: " + data.temp + "<br>" + 
+                "Humidity: " + data.humidity + "<br>" +
+                "Condition: " + data.condition;
+            }else{
+                document.getElementById("result").innerHTML = "City not found";
+            }
+        },500);
+    }
+
+    </script>
+    </body>
+    </html>

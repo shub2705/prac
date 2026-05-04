@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #afecd8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #b2bc83;
+        }
+
+        .card {
+            background-color: #edc4c4;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 100%;
+            max-width: 350px;
+            border: 2px solid;
+            border-color: #333;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: calc(100% - 24px);
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            outline: none;
+            background-color: #ddd;
+            border:1px solid;
+            border-color: #656e6b;
+        }
+
+        input:focus {
+            border-color: #3498db;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 16px;
+            text-align: left;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 6px;
+            display: none; /* hidden until search */
+            border: 1px solid #eee;
+        }
+
+        #result.visible {
+            display: block;
+        }
+
+        .result-line {
+            margin-bottom: 8px;
+        }
+        
+        .result-line:last-child {
+            margin-bottom: 0;
+        }
+
+        .error {
+            color: #e74c3c;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Weather App</h2>
+        <input id="city" placeholder="Enter City (e.g., Pune)">
+        <button onclick="getWeather()">Check Weather</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        let weatherData = {
+            "pune": { temp: "30°C", humidity: "60%", condition: "Sunny ☀️" },
+            "mumbai": { temp: "31°C", humidity: "70%", condition: "Humid ☁️" },
+            "delhi": { temp: "35°C", humidity: "80%", condition: "Hot 🔥" }
+        };
+
+        function getWeather() {
+            let cityInput = document.getElementById("city").value.trim().toLowerCase();
+            let resultDiv = document.getElementById("result");
+
+            if (!cityInput) return;
+
+            // Show a simple loading text
+            resultDiv.classList.add("visible");
+            resultDiv.innerHTML = "<div style='text-align:center; color:#7f8c8d;'>Loading...</div>";
+
+            setTimeout(function() {
+                let data = weatherData[cityInput];
+
+                if (data) {
+                    resultDiv.innerHTML = `
+                        <div class="result-line"><b>Temperature:</b> ${data.temp}</div>
+                        <div class="result-line"><b>Humidity:</b> ${data.humidity}</div>
+                        <div class="result-line"><b>Condition:</b> ${data.condition}</div>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `<div class="error">City not found.</div>`;
+                }
+            }, 500);
+        }
+
+        // Trigger on Enter key
+        document.getElementById("city").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                getWeather();
+            }
+        });
+    </script>
+</body>
+</html>

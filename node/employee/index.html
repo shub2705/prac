@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <h2>Employee Directory</h2>
+        <div id = "emp"></div>
+        <script>
+            let xhr = new XMLHttpRequest();
+            xhr.open("GET" , "/employees" , true);
+            xhr.onload = function(){
+                let data = JSON.parse(xhr.responseText);
+                let div = document.getElementById("emp");
+
+                data.forEach(e =>{
+                    div.innerHTML +=
+                    `
+                    <div style = "border : 1px solid black ; margin:10px ; padding : 10px ; width : 220px;">
+                        <img src = "${e.image}" width = "150"><br>
+                        <b>${e.name}</b><br>
+                        ${e.designation}<br>
+                        Dept:${e.department}<br>
+                        Salary:${e.salary} 
+                        </div>
+                    `
+                });
+            };
+
+            xhr.send()
+        </script>
+    </body>
+</html>

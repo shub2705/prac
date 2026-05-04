@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <h2>Products</h2>
+        <div id = "product"></div>
+
+        <script>
+            
+            let xhr = new XMLHttpRequest();
+            xhr.open("GET", "/products" , true);
+            xhr.onload = function(){
+                let data = JSON.parse(xhr.responseText);
+
+                let div = document.getElementById("product");
+                data.forEach(p =>{
+                    div.innerHTML += `
+                        <div style = "border:1px solid black ; padding :10px ; margin : 10px ; width : 200px ; ">
+                        <img src = "${p.image}" width = "150"><br>
+                        <b>${p.name}</b>
+                        Price:₹${p.price}
+                        </div>
+                    `
+                })
+            }
+            xhr.send()
+
+        </script>
+    </body>
+</html>

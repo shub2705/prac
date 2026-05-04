@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Restaurant</title>
+        <style>
+            .card{
+                display: inline-block;
+                padding:5px;
+                margin: 10px;
+                border:2px solid black;
+                align-items: center;
+                justify-content: center;
+            }
+        </style>
+        </head>
+        <body>
+            <h1>My Restaurant</h1>
+            <div id="menu-container"></div>
+
+            <script>
+                let xhr = new XMLHttpRequest();
+                xhr.open("GET", "/menu", true);
+                xhr.onload = function() {
+                    if (xhr.status === 200) {
+                        let data = JSON.parse(xhr.responseText);
+                        let container = document.getElementById("menu-container");
+                        
+                        data.forEach(item => {
+                            container.innerHTML += `
+                                <div class="card">
+                                    <img src="${item.image}">
+                                    <h3>${item.name}</h3>
+                                    <p>${item.price}/-</p>
+                                </div>
+                            `;
+                        });
+                    }
+                };
+                xhr.send();
+            </script>
+        </body>
+</html>
