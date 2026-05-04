@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pracs — File Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0d1117;--bg2:#161b22;--bg3:#21262d;--bg4:#30363d;
+  --border:#30363d;--border2:#21262d;
+  --text:#e6edf3;--text2:#8b949e;--text3:#6e7681;
+  --accent:#58a6ff;--accent2:#1f6feb;
+  --green:#3fb950;--orange:#d29922;--red:#f85149;
+  --purple:#bc8cff;--folder:#e3b341;
+  --hover:#1c2128;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* Header */
+.header{background:var(--bg2);border-bottom:1px solid var(--border);padding:14px 24px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:100;backdrop-filter:blur(8px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.logo svg{width:28px;height:28px;fill:var(--text)}
+.logo-text{font-size:15px;font-weight:600;letter-spacing:.3px}
+.logo-text span{color:var(--accent)}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.badge{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:12px;color:var(--text2)}
+
+/* Layout */
+.layout{display:flex;height:calc(100vh - 57px)}
+
+/* Sidebar */
+.sidebar{width:280px;min-width:280px;border-right:1px solid var(--border);overflow-y:auto;background:var(--bg2);padding:12px 0}
+.sidebar::-webkit-scrollbar{width:6px}
+.sidebar::-webkit-scrollbar-track{background:transparent}
+.sidebar::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:3px}
+.sidebar-title{padding:8px 16px;font-size:11px;font-weight:600;color:var(--text3);letter-spacing:.8px;text-transform:uppercase}
+.tree-item{display:flex;align-items:center;gap:8px;padding:6px 16px;cursor:pointer;font-size:13px;color:var(--text2);border-radius:0;transition:all .15s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:none;border-left:2px solid transparent}
+.tree-item:hover{background:var(--hover);color:var(--text)}
+.tree-item.active{background:var(--bg3);color:var(--accent);border-left-color:var(--accent)}
+.tree-item.folder .item-icon{color:var(--folder)}
+.tree-item.file .item-icon{color:var(--text3)}
+.tree-item .item-name{overflow:hidden;text-overflow:ellipsis;flex:1}
+.tree-item .chevron{font-size:10px;color:var(--text3);transition:transform .2s;flex-shrink:0}
+.tree-item.open .chevron{transform:rotate(90deg)}
+.tree-children{display:none}
+.tree-children.visible{display:block}
+.indent1{padding-left:28px}
+.indent2{padding-left:44px}
+.indent3{padding-left:60px}
+.indent4{padding-left:76px}
+.indent5{padding-left:92px}
+
+/* Main content */
+.main{flex:1;overflow:auto;display:flex;flex-direction:column}
+.main::-webkit-scrollbar{width:8px}
+.main::-webkit-scrollbar-track{background:transparent}
+.main::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:4px}
+
+/* Breadcrumb */
+.breadcrumb{padding:16px 24px 0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.breadcrumb-item{font-size:13px;color:var(--accent);cursor:pointer;padding:2px 4px;border-radius:4px}
+.breadcrumb-item:hover{background:var(--bg3);text-decoration:underline}
+.breadcrumb-item.current{color:var(--text);cursor:default}
+.breadcrumb-item.current:hover{background:transparent;text-decoration:none}
+.breadcrumb-sep{color:var(--text3);font-size:13px}
+
+/* File table */
+.file-table-wrap{padding:16px 24px;flex:1}
+.file-table-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.dir-title{font-size:15px;font-weight:600;color:var(--text)}
+.dir-actions{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;border:1px solid var(--border);background:var(--bg3);color:var(--text2);transition:all .15s;text-decoration:none}
+.btn:hover{background:var(--bg4);color:var(--text);border-color:var(--border2)}
+.btn.primary{background:var(--accent2);border-color:transparent;color:#fff}
+.btn.primary:hover{background:#388bfd;color:#fff}
+
+.table{width:100%;border-collapse:collapse;border:1px solid var(--border);border-radius:10px;overflow:hidden;font-size:14px}
+.table thead tr{background:var(--bg2)}
+.table th{padding:10px 16px;text-align:left;font-size:12px;font-weight:600;color:var(--text3);letter-spacing:.4px;text-transform:uppercase;border-bottom:1px solid var(--border)}
+.table tbody tr{border-bottom:1px solid var(--border2);transition:background .12s}
+.table tbody tr:last-child{border-bottom:none}
+.table tbody tr:hover{background:var(--hover)}
+.table td{padding:10px 16px;vertical-align:middle}
+.td-name{display:flex;align-items:center;gap:10px;cursor:pointer}
+.td-name .icon{flex-shrink:0;font-size:16px}
+.td-name .name{color:var(--accent);font-weight:500;transition:text-decoration .1s}
+.td-name:hover .name{text-decoration:underline}
+.td-name.folder-row .name{color:var(--text)}
+.td-size{color:var(--text3);font-size:13px;white-space:nowrap}
+.td-actions{text-align:right}
+.icon-btn{background:none;border:1px solid transparent;border-radius:6px;padding:5px 8px;cursor:pointer;color:var(--text3);font-size:14px;transition:all .15s;display:inline-flex;align-items:center;gap:4px}
+.icon-btn:hover{background:var(--bg3);border-color:var(--border);color:var(--text)}
+
+/* File viewer */
+.viewer{padding:16px 24px;flex:1;display:flex;flex-direction:column;gap:0}
+.viewer-header{background:var(--bg2);border:1px solid var(--border);border-radius:10px 10px 0 0;padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+.viewer-filename{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500;color:var(--text)}
+.viewer-actions{display:flex;gap:8px}
+.viewer-body{border:1px solid var(--border);border-top:none;border-radius:0 0 10px 10px;overflow:auto;max-height:calc(100vh - 220px)}
+.viewer-body pre{margin:0;border-radius:0}
+.viewer-body pre code{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;padding:20px !important;display:block}
+.hljs{background:var(--bg) !important}
+.viewer-image{display:flex;justify-content:center;align-items:center;padding:32px;background:var(--bg)}
+.viewer-image img{max-width:100%;max-height:calc(100vh-300px);border-radius:8px;box-shadow:0 8px 32px rgba(0,0,0,.5)}
+.viewer-pdf{width:100%;height:calc(100vh - 200px);border:none}
+.viewer-binary{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px;gap:16px;color:var(--text2)}
+.viewer-binary .big-icon{font-size:64px}
+.viewer-binary p{font-size:15px}
+
+/* Tag badges */
+.ext-badge{padding:2px 7px;border-radius:4px;font-size:10px;font-weight:600;font-family:'JetBrains Mono',monospace;letter-spacing:.3px}
+.ext-html{background:#1a3a2a;color:#3fb950}
+.ext-css{background:#1a2a3a;color:#58a6ff}
+.ext-js{background:#2e2a00;color:#e3b341}
+.ext-ts{background:#1a1a3a;color:#bc8cff}
+.ext-json{background:#2a1a1a;color:#f85149}
+.ext-md{background:#1a1a1a;color:#8b949e}
+.ext-pdf{background:#3a1a1a;color:#f0883e}
+.ext-img{background:#2a1a2a;color:#bc8cff}
+.ext-other{background:#1a1a1a;color:#6e7681}
+
+/* Loading */
+.loading{display:flex;align-items:center;justify-content:center;padding:60px;gap:12px;color:var(--text2)}
+.spinner{width:20px;height:20px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Welcome */
+.welcome{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;color:var(--text2);padding:40px}
+.welcome .big-icon{font-size:72px;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.welcome h2{font-size:22px;font-weight:600;color:var(--text)}
+.welcome p{font-size:14px;text-align:center;max-width:380px;line-height:1.6}
+.stats{display:flex;gap:24px;margin-top:12px}
+.stat{text-align:center}
+.stat-num{font-size:28px;font-weight:700;color:var(--accent)}
+.stat-label{font-size:12px;color:var(--text3);margin-top:2px}
+
+.empty{padding:40px;text-align:center;color:var(--text3);font-size:14px}
+
+/* Responsive */
+@media(max-width:768px){
+  .sidebar{width:220px;min-width:220px}
+  .file-table-wrap,.viewer{padding:12px}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <a class="logo" href="#" onclick="goHome();return false">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 3h18v18H3z" fill="none"/><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+    <span class="logo-text"><span>Pracs</span> Explorer</span>
+  </a>
+  <div class="header-right">
+    <span class="badge" id="statBadge">Loading...</span>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-title">📁 Repository</div>
+    <div id="treeRoot"></div>
+  </div>
+  <div class="main" id="main">
+    <div class="welcome" id="welcome">
+      <div class="big-icon">🗂️</div>
+      <h2>Pracs Explorer</h2>
+      <p>Browse your Web Application Development Lab practicals. Click any folder or file to explore.</p>
+      <div class="stats" id="welcomeStats">
+        <div class="stat"><div class="stat-num" id="statFolders">—</div><div class="stat-label">Folders</div></div>
+        <div class="stat"><div class="stat-num" id="statFiles">—</div><div class="stat-label">Files</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = 'http://localhost:4321';
+let currentPath = '';
+let treeData = {}; // cache: path -> items
+let folderOpen = {}; // track open folders in sidebar
+
+function formatSize(bytes) {
+  if (!bytes) return '—';
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1024*1024) return (bytes/1024).toFixed(1) + ' KB';
+  return (bytes/1024/1024).toFixed(1) + ' MB';
+}
+
+function getExt(name) {
+  return (name.split('.').pop() || '').toLowerCase();
+}
+
+function getExtBadge(name) {
+  const ext = getExt(name);
+  const cls = {html:'ext-html',css:'ext-css',js:'ext-js',ts:'ext-ts',json:'ext-json',md:'ext-md',pdf:'ext-pdf',jpeg:'ext-img',jpg:'ext-img',png:'ext-img',gif:'ext-img'}[ext] || 'ext-other';
+  return `<span class="ext-badge ${cls}">${ext||'file'}</span>`;
+}
+
+function getIcon(item) {
+  if (item.type === 'directory') return '📁';
+  const ext = getExt(item.name);
+  const icons = {
+    html:'🌐', css:'🎨', js:'⚡', ts:'🔷', json:'📋', md:'📝',
+    pdf:'📄', jpeg:'🖼️', jpg:'🖼️', png:'🖼️', gif:'🖼️', ico:'🖼️',
+    zip:'📦', svg:'🎭', txt:'📃', gitignore:'🚫', prettierrc:'✨',
+    map:'🗺️', spec:'🧪'
+  };
+  if (item.name.startsWith('.')) return '⚙️';
+  return icons[ext] || '📄';
+}
+
+async function fetchDir(p) {
+  if (treeData[p]) return treeData[p];
+  const res = await fetch(`${API}/api/list?path=${encodeURIComponent(p)}`);
+  const data = await res.json();
+  treeData[p] = data.items;
+  return data.items;
+}
+
+// ── Sidebar Tree ────────────────────────────────────────────────
+async function buildTree() {
+  const items = await fetchDir('');
+  const root = document.getElementById('treeRoot');
+  root.innerHTML = '';
+  
+  // Count stats
+  let folders = 0, files = 0;
+  function countItems(list) {
+    list.forEach(i => { i.type === 'directory' ? folders++ : files++; });
+  }
+  countItems(items);
+  
+  document.getElementById('statFolders').textContent = folders;
+  document.getElementById('statFiles').textContent = '...';
+  document.getElementById('statBadge').textContent = `${folders} folders`;
+
+  renderTreeItems(root, items, 0);
+}
+
+function renderTreeItems(container, items, depth) {
+  items.forEach(item => {
+    const el = document.createElement('div');
+    el.className = `tree-item ${item.type}`;
+    el.style.paddingLeft = (16 + depth * 16) + 'px';
+    el.dataset.path = item.path;
+    el.dataset.type = item.type;
+
+    if (item.type === 'directory') {
+      el.innerHTML = `<span class="chevron">▶</span><span class="item-icon">📁</span><span class="item-name">${item.name}</span>`;
+      el.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        const isOpen = folderOpen[item.path];
+        folderOpen[item.path] = !isOpen;
+        el.classList.toggle('open', !isOpen);
+
+        // Remove existing children container
+        let next = el.nextSibling;
+        while (next && next.dataset && next.dataset.parent === item.path) {
+          let toRemove = next;
+          next = next.nextSibling;
+          toRemove.remove();
+        }
+
+        if (!isOpen) {
+          const children = await fetchDir(item.path);
+          const childContainer = document.createElement('div');
+          childContainer.dataset.parent = item.path;
+          el.parentNode.insertBefore(childContainer, el.nextSibling);
+          renderTreeItems(childContainer, children, depth + 1);
+        }
+
+        // Also navigate to dir in main panel
+        navigateToDir(item.path);
+      });
+    } else {
+      el.innerHTML = `<span style="width:14px"></span><span class="item-icon">${getIcon(item)}</span><span class="item-name">${item.name}</span>`;
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.querySelectorAll('.tree-item.active').forEach(x => x.classList.remove('active'));
+        el.classList.add('active');
+        openFile(item.path, item.name);
+      });
+    }
+    container.appendChild(el);
+  });
+}
+
+// ── Main Panel ──────────────────────────────────────────────────
+function showMain(html) {
+  const main = document.getElementById('main');
+  main.innerHTML = html;
+}
+
+function showLoading() {
+  showMain('<div class="loading"><div class="spinner"></div><span>Loading...</span></div>');
+}
+
+async function navigateToDir(p) {
+  currentPath = p;
+  showLoading();
+  const items = await fetchDir(p);
+  renderDirectory(p, items);
+}
+
+function goHome() {
+  currentPath = '';
+  document.getElementById('welcome').style.display = '';
+  renderDirectory('', treeData[''] || []);
+}
+
+function renderDirectory(p, items) {
+  const main = document.getElementById('main');
+  const parts = p ? p.split('/') : [];
+  
+  // Breadcrumb
+  let breadHtml = `<div class="breadcrumb">
+    <span class="breadcrumb-item" onclick="navigateToDir('')">pracs</span>`;
+  let built = '';
+  parts.forEach((part, i) => {
+    built = built ? built + '/' + part : part;
+    const isCurrent = i === parts.length - 1;
+    const builtCopy = built;
+    breadHtml += `<span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item ${isCurrent ? 'current' : ''}" onclick="navigateToDir('${builtCopy}')">${part}</span>`;
+  });
+  breadHtml += '</div>';
+
+  const name = parts.length ? parts[parts.length - 1] : 'Root';
+
+  let rows = '';
+  if (!items || items.length === 0) {
+    rows = '<tr><td colspan="4" class="empty">This folder is empty</td></tr>';
+  } else {
+    items.forEach(item => {
+      const icon = getIcon(item);
+      const isDir = item.type === 'directory';
+      const onClick = isDir
+        ? `navigateToDir('${item.path}')`
+        : `openFile('${item.path}', '${item.name.replace(/'/g,"\\'")}')`;
+
+      rows += `<tr>
+        <td><div class="td-name ${isDir ? 'folder-row' : ''}" onclick="${onClick}">
+          <span class="icon">${icon}</span>
+          <span class="name">${item.name}</span>
+          ${!isDir ? getExtBadge(item.name) : ''}
+        </div></td>
+        <td class="td-size">${isDir ? '—' : formatSize(item.size)}</td>
+        <td class="td-actions">
+          <button class="icon-btn" onclick="downloadItem('${item.path}', ${isDir})" title="Download">
+            ⬇ ${isDir ? 'Download ZIP' : 'Download'}
+          </button>
+          ${!isDir ? `<button class="icon-btn" onclick="openFile('${item.path}', '${item.name.replace(/'/g,"\\'")}')">👁 View</button>` : ''}
+        </td>
+      </tr>`;
+    });
+  }
+
+  const dirPath = p || '';
+  main.innerHTML = `
+    ${breadHtml}
+    <div class="file-table-wrap">
+      <div class="file-table-header">
+        <div class="dir-title">📁 ${name || 'Root'} <span style="color:var(--text3);font-weight:400;font-size:13px">${items.length} items</span></div>
+        <div class="dir-actions">
+          <button class="btn" onclick="downloadItem('${dirPath}', true)">⬇ Download as ZIP</button>
+        </div>
+      </div>
+      <table class="table">
+        <thead><tr>
+          <th>Name</th>
+          <th>Size</th>
+          <th style="text-align:right">Actions</th>
+        </tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+}
+
+// ── File Viewer ─────────────────────────────────────────────────
+const IMAGE_EXTS = ['jpeg','jpg','png','gif','svg','ico'];
+const PDF_EXTS = ['pdf'];
+const BINARY_EXTS = ['zip','map'];
+
+async function openFile(filePath, fileName) {
+  document.querySelectorAll('.tree-item.active').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll(`.tree-item[data-path="${filePath}"]`).forEach(x => x.classList.add('active'));
+
+  const ext = getExt(fileName);
+  const main = document.getElementById('main');
+  const parts = filePath.split('/');
+  
+  let breadHtml = `<div class="breadcrumb">
+    <span class="breadcrumb-item" onclick="navigateToDir('')">pracs</span>`;
+  let built = '';
+  parts.forEach((part, i) => {
+    built = built ? built + '/' + part : part;
+    const isCurrent = i === parts.length - 1;
+    const builtCopy = built;
+    const isFile = isCurrent;
+    breadHtml += `<span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item ${isCurrent ? 'current' : ''}" 
+        onclick="${isFile ? '' : `navigateToDir('${builtCopy}')`}">${part}</span>`;
+  });
+  breadHtml += '</div>';
+
+  const viewerHeader = `
+    <div class="viewer-header">
+      <span class="viewer-filename">${getIcon({name:fileName, type:'file'})} ${fileName}</span>
+      <div class="viewer-actions">
+        <a class="btn" href="${API}/api/download?path=${encodeURIComponent(filePath)}" download="${fileName}">⬇ Download</a>
+        ${IMAGE_EXTS.includes(ext) || PDF_EXTS.includes(ext) ? `<a class="btn" href="${API}/api/file?path=${encodeURIComponent(filePath)}" target="_blank">↗ Open</a>` : ''}
+      </div>
+    </div>`;
+
+  if (IMAGE_EXTS.includes(ext)) {
+    main.innerHTML = breadHtml + `<div class="viewer"><div>${viewerHeader}</div>
+      <div class="viewer-body"><div class="viewer-image">
+        <img src="${API}/api/file?path=${encodeURIComponent(filePath)}" alt="${fileName}">
+      </div></div></div>`;
+    return;
+  }
+
+  if (PDF_EXTS.includes(ext)) {
+    main.innerHTML = breadHtml + `<div class="viewer"><div>${viewerHeader}</div>
+      <div class="viewer-body">
+        <iframe class="viewer-pdf" src="${API}/api/file?path=${encodeURIComponent(filePath)}"></iframe>
+      </div></div>`;
+    return;
+  }
+
+  if (BINARY_EXTS.includes(ext)) {
+    main.innerHTML = breadHtml + `<div class="viewer"><div>${viewerHeader}</div>
+      <div class="viewer-body"><div class="viewer-binary">
+        <div class="big-icon">📦</div>
+        <p>Binary file — cannot be previewed</p>
+        <a class="btn primary" href="${API}/api/download?path=${encodeURIComponent(filePath)}" download="${fileName}">⬇ Download File</a>
+      </div></div></div>`;
+    return;
+  }
+
+  showMain('<div class="loading"><div class="spinner"></div><span>Loading file...</span></div>');
+
+  try {
+    const res = await fetch(`${API}/api/file?path=${encodeURIComponent(filePath)}`);
+    if (!res.ok) throw new Error('Failed');
+    const data = await res.json();
+    const lang = {
+      html:'html', css:'css', js:'javascript', ts:'typescript',
+      json:'json', md:'markdown', svg:'xml', txt:'plaintext'
+    }[ext] || 'plaintext';
+
+    const escaped = data.content
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+    main.innerHTML = breadHtml + `<div class="viewer"><div>${viewerHeader}</div>
+      <div class="viewer-body">
+        <pre><code class="language-${lang}">${escaped}</code></pre>
+      </div></div>`;
+
+    document.querySelectorAll('.viewer-body pre code').forEach(el => {
+      hljs.highlightElement(el);
+    });
+  } catch(e) {
+    main.innerHTML = breadHtml + `<div class="viewer"><div>${viewerHeader}</div>
+      <div class="viewer-body"><div class="viewer-binary">
+        <div class="big-icon">⚠️</div>
+        <p>Could not load file content</p>
+      </div></div></div>`;
+  }
+}
+
+function downloadItem(p, isDir) {
+  window.location.href = `${API}/api/download?path=${encodeURIComponent(p)}`;
+}
+
+// ── Init ─────────────────────────────────────────────────────────
+(async () => {
+  await buildTree();
+  navigateToDir('');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "pracs-explorer",
+  "version": "1.0.0",
+  "description": "GitHub-style file explorer for WADL practicals",
+  "dependencies": {
+    "archiver": "^6.0.1"
+  }
+}

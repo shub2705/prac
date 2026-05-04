@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "rewrites": [
+    { "source": "/api/list", "destination": "/api/list" },
+    { "source": "/api/file", "destination": "/api/file" },
+    { "source": "/api/download", "destination": "/api/download" },
+    { "source": "/", "destination": "/index.html" }
+  ]
+}
